@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Sohbet{% endblock %}
+{% block content %}
+<div class="card chat">
+  <h2>Banka müşteri hizmetleri asistanı</h2>
+  <p class="muted">Her soru karar ağacında bir düğümdür; "Hayır" sol, "Evet" sağ çocuğa gider. Yanıt düğümüne (yaprağa) ulaşınca sohbet biter.</p>
+  {% for q, a in history %}
+    <div class="bubble bot">{{ q.text }} <span class="code mono muted">#{{ q.code }}</span></div>
+    <div class="bubble user">{{ a }}</div>
+  {% endfor %}
+  {% if node.kind == 'soru' %}
+    <div class="bubble bot">{{ node.text }} <span class="mono muted">#{{ node.code }}</span></div>
+    <p>
+      <a class="btn" href="{{ url_for('chat', p=path ~ 'e') }}">Evet</a>
+      <a class="btn no" href="{{ url_for('chat', p=path ~ 'h') }}">Hayır</a>
+      {% if path %}<a class="btn ghost" href="{{ url_for('chat', p=path[:-1]) }}">Geri</a>{% endif %}
+    </p>
+  {% else %}
+    <div class="bubble final">{{ node.text }} <span class="mono">#{{ node.code }}</span></div>
+    <p><a class="btn ghost" href="{{ url_for('chat') }}">Yeni sohbet başlat</a></p>
+  {% endif %}
+  <p class="muted">İzlenen yol uzunluğu: {{ history|length }} soru.</p>
+</div>
+{% endblock %}

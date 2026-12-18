@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Chatbot Karar Ağacı{% endblock %} · BLM203-31</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Chatbot Karar Ağacı<small>BLM203-31 · Dört gezinmenin iteratif ve özyinelemeli analizi</small></h1>
+  <nav>
+    <a href="{{ url_for('chat') }}" class="{{ 'active' if nav=='chat' }}">Sohbet</a>
+    <a href="{{ url_for('tree_page') }}" class="{{ 'active' if nav=='tree_page' }}">Ağaç İşlemleri</a>
+    <a href="{{ url_for('lab') }}" class="{{ 'active' if nav=='lab' }}">Gezinme Laboratuvarı</a>
+    <a href="{{ url_for('experiments') }}" class="{{ 'active' if nav=='experiments' }}">Deney Sonuçları</a>
+  </nav>
+</div></header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+</body>
+</html>

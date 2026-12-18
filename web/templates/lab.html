@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Gezinme Laboratuvarı{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Gezinme laboratuvarı</h2>
+  <form class="inline" method="get">
+    <select name="source">
+      <option value="banka" {{ 'selected' if source=='banka' }}>Banka chatbot ağacı</option>
+      <option value="sentetik" {{ 'selected' if source=='sentetik' }}>Sentetik ağaç</option>
+    </select>
+    <select name="shape">
+      {% for k, v in shapes.items() %}<option value="{{ k }}" {{ 'selected' if shape==k }}>{{ v }}</option>{% endfor %}
+    </select>
+    <input type="number" name="n" value="{{ n }}" min="1" style="width:120px" title="Düğüm sayısı (tek)">
+    <button class="btn">Çalıştır</button>
+  </form>
+  <p class="muted" style="margin-bottom:0">Python özyineleme sınırı: <b>{{ limit }}</b>. Sola/sağa çarpık ağaçta yükseklik ≈ n/2 olduğundan n ≈ 2000'i aşınca özyinelemeli sürümler çöker.</p>
+</div>
+{% if error %}<div class="msg err">{{ error }}</div>{% endif %}
+<div class="card">
+  <div class="stats">
+    <div><span class="muted">Düğüm (n)</span><b>{{ size }}</b></div>
+    <div><span class="muted">Yükseklik (h)</span><b>{{ height }}</b></div>
+    <div><span class="muted">En geniş seviye (w)</span><b>{{ width }}</b></div>
+  </div>
+</div>
+<div class="card">
+  <h2>Sonuçlar</h2>
+  <table>
+    <tr><th>Yöntem</th><th>Durum</th><th class="num">Ziyaret</th><th class="num">Maks. yığın/kuyruk</th><th class="num">Süre (ms)</th><th>Çıktı (ilk {{ preview }} kod)</th></tr>
+    {% for r in runs %}
+    <tr>
+      <td>{{ labels[r.name] }}</td>
+      {% if r.ok %}
+        <td><span class="badge ok">Tamam</span></td>
+        <td class="num">{{ r.result.metrics.visited }}</td>
+        <td class="num">{{ r.result.metrics.max_aux }}</td>
+        <td class="num">{{ '%.3f'|format(r.seconds*1000) }}</td>
+        <td class="order">{{ r.result.order[:preview]|join(' ') }}{% if r.result.order|length > preview %} …{% endif %}</td>
+      {% else %}
+        <td><span class="badge err">Çöktü</span></td>
+        <td colspan="4" class="muted">{{ r.error }}</td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="muted">Özyinelemeli sürümlerde "maks. yığın" değeri, aynı anda açık olan çağrı çerçevesi sayısıdır (çağrı yığını derinliği).</p>
+</div>
+<div class="card">
+  <h2>Doğruluk: özyinelemeli = iteratif mi?</h2>
+  {% for base, same, note in checks %}
+    <div>{{ base|capitalize }}:
+      {% if same is none %}<span class="badge err">Karşılaştırılamadı</span> <span class="muted">{{ note }}</span>
+      {% elif same %}<span class="badge ok">Aynı çıktı</span>{% else %}<span class="badge err">Farklı!</span>{% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

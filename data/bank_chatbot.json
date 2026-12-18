@@ -1,0 +1,108 @@
+{
+  "code": 16,
+  "text": "Sorununuz bir banka kartı veya kredi kartıyla mı ilgili?",
+  "no": {
+    "code": 8,
+    "text": "Hesabınızla ilgili bir işlem mi yapmak istiyorsunuz?",
+    "no": {
+      "code": 4,
+      "text": "Kredi veya kredi başvurusuyla mı ilgili?",
+      "no": {
+        "code": 2,
+        "text": "Mobil uygulamaya giriş yapamıyor musunuz?",
+        "no": {
+          "code": 1,
+          "text": "Sizi bir müşteri temsilcisine aktarıyorum."
+        },
+        "yes": {
+          "code": 3,
+          "text": "Şifre sıfırlama bağlantısı kayıtlı telefonunuza gönderildi."
+        }
+      },
+      "yes": {
+        "code": 6,
+        "text": "Hâlihazırda kullandığınız bir krediniz var mı?",
+        "no": {
+          "code": 5,
+          "text": "Kredi teklifi için sizi başvuru formuna yönlendiriyorum."
+        },
+        "yes": {
+          "code": 7,
+          "text": "Kalan taksitleriniz ve ödeme planınız güvenli mesaj olarak gönderildi."
+        }
+      }
+    },
+    "yes": {
+      "code": 12,
+      "text": "Para transferi (EFT/havale/FAST) ile mi ilgili?",
+      "no": {
+        "code": 10,
+        "text": "Hesap bakiyenizi mi öğrenmek istiyorsunuz?",
+        "no": {
+          "code": 9,
+          "text": "Hesap işlemleri için sizi temsilciye aktarıyorum."
+        },
+        "yes": {
+          "code": 11,
+          "text": "Bakiye bilginiz güvenli mesaj olarak gönderildi."
+        }
+      },
+      "yes": {
+        "code": 14,
+        "text": "Gönderdiğiniz para karşı tarafa ulaşmadı mı?",
+        "no": {
+          "code": 13,
+          "text": "Transfer limitlerinizi mobil uygulamadaki Limitler menüsünden değiştirebilirsiniz."
+        },
+        "yes": {
+          "code": 15,
+          "text": "Transfer takip numaranızla durum sorgusu başlatıldı."
+        }
+      }
+    }
+  },
+  "yes": {
+    "code": 24,
+    "text": "Kartınız kayıp veya çalıntı mı?",
+    "no": {
+      "code": 20,
+      "text": "Kart ekstresi veya kart borcuyla mı ilgili?",
+      "no": {
+        "code": 18,
+        "text": "Kartınız bir alışverişte reddedildi mi?",
+        "no": {
+          "code": 17,
+          "text": "Kart işlemleri için sizi temsilciye aktarıyorum."
+        },
+        "yes": {
+          "code": 19,
+          "text": "Limit ve internet alışverişi ayarlarınızı mobil uygulamadan kontrol edebilirsiniz."
+        }
+      },
+      "yes": {
+        "code": 22,
+        "text": "Son ekstre tutarını mı öğrenmek istiyorsunuz?",
+        "no": {
+          "code": 21,
+          "text": "Asgari ödeme tutarı ve son ödeme tarihi SMS ile gönderildi."
+        },
+        "yes": {
+          "code": 23,
+          "text": "Son ekstre tutarınız SMS ile gönderildi."
+        }
+      }
+    },
+    "yes": {
+      "code": 26,
+      "text": "Kartınızı hemen geçici olarak kullanıma kapatmak ister misiniz?",
+      "no": {
+        "code": 25,
+        "text": "Sizi kart güvenlik ekibine bağlıyorum."
+      },
+      "yes": {
+        "code": 27,
+        "text": "Kartınız geçici olarak kapatıldı ve yeni kart talebiniz oluşturuldu."
+      }
+    }
+  }
+}

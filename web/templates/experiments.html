@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Deney Sonuçları{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Deney sonuçları</h2>
+  {% if not rows %}
+    <p class="muted">Henüz sonuç yok. <code>python experiments/benchmark.py</code> komutunu çalıştırın.</p>
+  {% else %}
+  <p class="muted">Her koşul en az 5 kez tekrarlandı; medyan süre ve çeyrekler açıklığı (IQR) gösteriliyor.</p>
+  <table>
+    <tr><th>Şekil</th><th class="num">n</th><th class="num">h</th><th>Yöntem</th><th class="num">Medyan (ms)</th><th class="num">IQR (ms)</th><th class="num">Maks. yığın/kuyruk</th><th class="num">Tepe bellek (KB)</th><th>Durum</th></tr>
+    {% for r in rows %}
+    <tr><td>{{ shapes.get(r.shape, r.shape) }}</td><td class="num">{{ r.n }}</td><td class="num">{{ r.height }}</td><td>{{ labels.get(r.method, r.method) }}</td>
+      <td class="num">{{ r.median_ms }}</td><td class="num">{{ r.iqr_ms }}</td><td class="num">{{ r.max_aux }}</td><td class="num">{{ r.peak_kb }}</td>
+      <td>{% if r.status == 'ok' %}<span class="badge ok">Tamam</span>{% else %}<span class="badge err">{{ r.status }}</span>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</div>
+{% for f in figures %}<img class="fig" src="{{ url_for('figure', name=f) }}" alt="{{ f }}">{% endfor %}
+{% endblock %}

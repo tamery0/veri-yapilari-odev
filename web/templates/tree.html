@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Ağaç İşlemleri{% endblock %}
+{% block content %}
+{% if message %}<div class="msg {{ message[0] }}">{{ message[1] }}</div>{% endif %}
+<div class="card">
+  <div class="stats">
+    <div><span class="muted">Düğüm sayısı</span><b>{{ size }}</b></div>
+    <div><span class="muted">Yükseklik</span><b>{{ height }}</b></div>
+    <div><span class="muted">Menü seviyesi</span><b>{{ levels|length }}</b></div>
+  </div>
+</div>
+<div class="grid2">
+<div>
+  <div class="card">
+    <h2>Karar ağacı</h2>
+    <div class="tree">
+    {% for r in rows %}
+      <div class="row" style="padding-left: {{ r.depth * 22 }}px">
+        <span class="edge">{{ r.edge or 'Kök' }}</span>
+        <span class="code">#{{ r.node.code }}</span>
+        <span class="badge {{ r.node.kind }}">{{ 'Soru' if r.node.kind=='soru' else 'Yanıt' }}</span>
+        <span>{{ r.node.text }}</span>
+      </div>
+    {% endfor %}
+    {% if size > rows|length %}<p class="muted">İlk {{ rows|length }} düğüm gösteriliyor.</p>{% endif %}
+    </div>
+  </div>
+  <div class="card">
+    <h2>Dışa aktar (preorder) · İçe aktar</h2>
+    <p class="muted">Preorder sırada ebeveyn her zaman çocuklarından önce yazılır; içe aktarırken her satırın ebeveyni zaten tanımlıdır.</p>
+    <p><a class="btn" href="{{ url_for('export_tree', method='iterative') }}">JSON indir (iteratif)</a>
+       <a class="btn ghost" href="{{ url_for('export_tree', method='recursive') }}">JSON indir (özyinelemeli)</a></p>
+    <form class="inline" method="post" action="{{ url_for('import_tree') }}" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".json"><button class="btn ghost">İçe aktar</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Güvenli silme (postorder)</h2>
+    <p class="muted">Seçilen dal postorder ile silinir: bir düğüm, iki çocuğu silinmeden silinmez. Dalın yerine "temsilciye aktar" yanıtı konur.</p>
+    <form class="inline" method="post" action="{{ url_for('delete_branch') }}">
+      <input type="number" name="code" placeholder="Düğüm kodu" required style="width:130px">
+      <select name="method"><option value="iterative">İteratif</option><option value="recursive">Özyinelemeli</option></select>
+      <button class="btn">Dalı sil</button>
+    </form>
+    <form method="post" action="{{ url_for('reset_tree') }}" style="margin-top:10px"><button class="btn ghost">Örnek ağacı yeniden yükle</button></form>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <h2>Menü seviyeleri (level order)</h2>
+    {% for level in levels %}
+      <div class="level"><b>Seviye {{ loop.index0 }}</b>
+        {% for item in level %}<span class="badge {{ item.kind }}" title="{{ item.text }}">#{{ item.code }}</span> {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="card">
+    <h2>Sıralı rapor (inorder)</h2>
+    <form class="inline" method="get">
+      <select name="method" onchange="this.form.submit()">
+        <option value="iterative" {{ 'selected' if method=='iterative' }}>İteratif</option>
+        <option value="recursive" {{ 'selected' if method=='recursive' }}>Özyinelemeli</option>
+      </select>
+      <span class="muted">Kodlar "hayır &lt; soru &lt; evet" kuralıyla verildiği için inorder çıktısı sıralamaya gerek kalmadan artan koddadır.</span>
+    </form>
+    <table style="margin-top:10px">
+      <tr><th class="num">Kod</th><th>Tür</th><th class="num">Derinlik</th><th>Metin</th></tr>
+      {% for r in report[:200] %}
+      <tr><td class="num">{{ r.code }}</td><td><span class="badge {{ r.kind }}">{{ 'Soru' if r.kind=='soru' else 'Yanıt' }}</span></td><td class="num">{{ r.depth }}</td><td>{{ r.text }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+</div>
+{% endblock %}

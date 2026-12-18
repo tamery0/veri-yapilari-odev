@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; pad=0.2; nodesep=0.3; ranksep=0.4;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#9aa3b2", fillcolor="#ffffff", penwidth=1.2];
+  edge [color="#5d6678", fontname="DejaVu Sans", fontsize=9, fontcolor="#5d6678", arrowsize=0.7];
+
+  subgraph cluster_in { label="Veri girişi"; fontname="DejaVu Sans"; fontsize=11; style="rounded"; color="#d5d9e0";
+    json [label="data/bank_chatbot.json\n(iç içe JSON)", fillcolor="#fff3dc"];
+    upl  [label="Yüklenen JSON\n(preorder tablosu)", fillcolor="#fff3dc"];
+    gen  [label="Sentetik üretici\ndengeli / sola / sağa çarpık", fillcolor="#fff3dc"];
+  }
+  load [label="tree.py\nyükleme + doğrulama\n(eksik dal, tekrar kod,\ntanımsız ebeveyn …)"];
+  model [label="node.py\nNode (no = sol, yes = sağ)\nkod kuralı: hayır < soru < evet", fillcolor="#e8f0fc"];
+  subgraph cluster_alg { label="traversals.py + structures.py"; labelloc=b; fontname="DejaVu Sans"; fontsize=11; style="rounded"; color="#d5d9e0";
+    rec [label="Özyinelemeli\npre / in / post"];
+    it  [label="İteratif (Stack)\npre / in / post"];
+    lo  [label="Level order\n(Queue)"];
+  }
+  ops [label="operations.py\ndışa aktar (preorder)\nsıralı rapor (inorder)\ngüvenli silme (postorder)\nmenü seviyeleri (level order)\nrun_safe → RecursionError yakalama", fillcolor="#e8f0fc"];
+  web [label="app.py (Flask)\nSohbet · Ağaç İşlemleri\nGezinme Laboratuvarı · Deney", fillcolor="#e6f4ec"];
+  bench [label="experiments/benchmark.py\nsüre (perf_counter) · bellek (tracemalloc)\nmaks. yığın/kuyruk", fillcolor="#e6f4ec"];
+  out [label="Çıktılar\nHTML sayfaları · JSON dosyası\nsummary.csv · grafikler", fillcolor="#f1f3f6"];
+
+  json -> load; upl -> load; gen -> model;
+  load -> model -> rec; model -> it; model -> lo;
+  rec -> ops; it -> ops; lo -> ops;
+  ops -> web; rec -> bench [style=dashed]; it -> bench [style=dashed]; lo -> bench [style=dashed];
+  web -> out; bench -> out;
+}
