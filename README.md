@@ -1,7 +1,6 @@
 # Chatbot Karar Ağacı: Dört Gezinmenin İteratif ve Özyinelemeli Analizi
 
 **BLM203 – Veri Yapıları ve Algoritma Analizi · Bireysel Ödev BLM203-31**
-Tamer Yılmaz · 241041097 · Bilgisayar Mühendisliği, 2. şube
 
 Bir bankanın müşteri hizmetleri chatbot'u, evet/hayır sorularından oluşan ikili bir karar ağacı kullanır. Bu proje ağacı dört gezinmeyle yönetir ve her birini hem özyinelemeli hem iteratif yazar:
 
